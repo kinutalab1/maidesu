@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>もぐもぐチャレンジ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card card">
+      <div class="login-mascot">🦁</div>
+      <h1>もぐもぐチャレンジ</h1>
+      <p>よくかもう！</p>
+      <label>なまえ</label>
+      <input id="childName" type="text" placeholder="れい：まいちゃん / 先生" />
+      <label>ログインする人</label>
+      <div class="login-choice">
+        <button class="role selected" data-role="child">こども</button>
+        <button class="role" data-role="admin">管理者・先生</button>
+      </div>
+      <button class="login-btn" id="loginBtn">はじめる ▶</button>
+      <small>※研究用の試作品です。入力した内容はこのブラウザ内だけで使います。</small>
+    </div>
+  </section>
+
+  <div class="app hidden" id="childApp">
+    <header class="mobileTop">
+      <div class="miniProfile"><span>🦁</span><b id="profileName">らいおんくん</b><small>⭐ <span id="points">1250</span></small></div>
+      <button class="smallBtn" id="noticeBtn">🎁</button>
+    </header>
+
+    <main class="childPage active" id="homePage">
+      <section class="homeHero card">
+        <div class="lionBig">🦁</div>
+        <div><p class="bubble">🔊 おしてね</p><button class="speakHero speakBtn" data-speak="きょうも、よくかんで、たべようね">🔊 きく</button><h1>もぐもぐ<br>しよう！</h1></div>
+      </section>
+      <section class="homeTiles">
+        <button class="tile pink childNavBtn" data-page="recordPage">🥣<b>きろく</b><small>おすだけ</small></button>
+        <button class="tile yellow childNavBtn" data-page="quizPageChild">💡<b>クイズ</b><small>えらぼう</small></button>
+        <button class="tile green childNavBtn" data-page="stampPageChild">🗓️<b>スタンプ</b><small>みよう</small></button>
+        <button class="tile blue childNavBtn" data-page="videoPageChild">▶️<b>どうが</b><small>みよう</small></button>
+        <button class="tile purple childNavBtn" data-page="columnPageChild">📖<b>おはなし</b><small>きこう</small></button>
+        <button class="tile orange childNavBtn" data-page="chewPageChild">📊<b>チェック</b><small>えらぼう</small></button>
+      </section>
+    </main>
+
+    <section class="childPage" id="recordPage">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel kidPanel"><div class="pageHead"><h2>きろく 🥣</h2><button class="speakBtn" data-speak="たべたあとに、にこにこ、ふつう、かなしい、からえらんでね">🔊</button></div><p class="kidGuide">えらんでね</p><div class="rows" id="recordRows"></div><textarea class="parentMemo" placeholder="ほごしゃメモ"></textarea><button class="mainBtn" id="saveRecord">できた！</button></div>
+    </section>
+
+    <section class="childPage" id="quizPageChild">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel kidPanel"><div class="pageHead"><h2>クイズ 💡</h2><button class="speakBtn" data-speak="このやさいはなんでしょう。こたえをえらんでね">🔊</button></div><span class="qcount">1/5</span><h3>なあに？</h3><div class="food">🥕</div><div class="answerGrid"><button data-answer="にんじん">にんじん</button><button data-answer="トマト">トマト</button><button data-answer="だいこん">だいこん</button><button data-answer="きゅうり">きゅうり</button></div><button class="mainBtn" id="nextQuiz">つぎへ</button></div>
+    </section>
+
+    <section class="childPage" id="stampPageChild">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel kidPanel"><div class="pageHead"><h2>スタンプ 🗓️</h2><button class="speakBtn" data-speak="がんばった日はスタンプがつくよ">🔊</button></div><div class="month"><button>‹</button><b>2026ねん 6がつ</b><button>›</button></div><div class="calendar" id="calendar"></div><div class="reward"><div>できた日<br><b>7日!</b></div><div>つぎまで<br><b>あと7日!</b></div></div></div>
+    </section>
+
+    <section class="childPage" id="videoPageChild">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel kidPanel"><div class="pageHead"><h2>どうが ▶️</h2><button class="speakBtn" data-speak="たべることのどうがをみよう">🔊</button></div><div class="videos"><div><span>🧒👧 よくかむ</span><b>1:45</b></div><div><span>🍚 なんでもたべよう</span><b>1:53</b></div><div><span>🙊 マナー</span><b>1:48</b></div><div><span>🥦 やさい</span><b>1:59</b></div></div><button class="mainBtn">もっとみる</button></div>
+    </section>
+
+    <section class="childPage" id="columnPageChild">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel column kidPanel"><div class="pageHead"><h2>おはなし 📖</h2><button class="speakBtn" data-speak="よくかむと、おなかにやさしいよ。ゆっくりたべようね">🔊</button></div><div class="lionMid">🦁</div><p class="bigMsg">よくかむと<br>げんき！</p></div>
+    </section>
+
+    <section class="childPage" id="chewPageChild">
+      <button class="backBtn childNavBtn" data-page="homePage">‹ もどる</button>
+      <div class="panel kidPanel"><div class="pageHead"><h2>チェック 📊</h2><button class="speakBtn" data-speak="きょうは、よくかめたかな。えらんでね">🔊</button></div><p class="kidGuide">どうだった？</p><div class="checkCards"><button>😄 よくかめた</button><button>😐 ふつう</button><button>😢 はやかった</button></div><button class="mainBtn">できた！</button></div>
+    </section>
+
+    <nav class="bottom card">
+      <button class="childNavBtn active" data-page="homePage">🏠<br>ホーム</button>
+      <button class="childNavBtn" data-page="recordPage">🥣<br>きろく</button>
+      <button class="childNavBtn" data-page="quizPageChild">💡<br>クイズ</button>
+      <button class="childNavBtn" data-page="stampPageChild">🗓️<br>スタンプ</button>
+      <button class="childNavBtn" data-page="videoPageChild">▶️<br>どうが</button>
+    </nav>
+  </div>
+
+  <div class="admin hidden" id="adminApp">
+    <aside class="adminSide card">
+      <div class="adminLogo">🦁<b>管理者画面</b><small id="adminName">先生</small></div>
+      <button class="adminNav active" data-page="adminHome">🏠 ホーム</button>
+      <button class="adminNav" data-page="childrenPage">👧 園児管理</button>
+      <button class="adminNav" data-page="recordsPage">🥣 記録確認</button>
+      <button class="adminNav" data-page="quizPage">💡 クイズ管理</button>
+      <button class="adminNav" data-page="stampPage">🗓️ スタンプ設定</button>
+      <button class="adminNav" data-page="contentPage">▶️ 動画・コラム</button>
+      <button class="adminNav" data-page="noticePage">📢 お知らせ</button>
+    </aside>
+    <main class="adminMain">
+      <section class="adminPage active" id="adminHome"><h1>ホーム</h1><div class="stats"><div>登録園児<b>24人</b></div><div>今日の記録<b>18件</b></div><div>平均達成率<b>75%</b></div></div><div class="adminCard"><h2>今日やること</h2><p>園児の記録確認、クイズ追加、お知らせ配信をページごとに操作できます。</p></div></section>
+      <section class="adminPage" id="childrenPage"><h1>園児管理</h1><div class="adminCard"><label>園児名を追加</label><div class="formLine"><input id="newChild" placeholder="例：まいちゃん"><button id="addChild">追加</button></div><ul id="childList"></ul></div></section>
+      <section class="adminPage" id="recordsPage"><h1>記録確認</h1><div class="adminCard tableWrap"><table><thead><tr><th>名前</th><th>朝</th><th>昼</th><th>夜</th><th>コメント</th></tr></thead><tbody><tr><td>まいちゃん</td><td>😄</td><td>😄</td><td>😐</td><td>よく噛めていた</td></tr><tr><td>りんかちゃん</td><td>😐</td><td>😄</td><td>😄</td><td>野菜に挑戦</td></tr><tr><td>わかちゃん</td><td>😄</td><td>😐</td><td>😢</td><td>夕食が早食い</td></tr></tbody></table></div></section>
+      <section class="adminPage" id="quizPage"><h1>クイズ管理</h1><div class="adminCard"><label>問題文</label><input value="よくかむと どんないいことがある？"><label>選択肢</label><input value="おなかにやさしい / すぐ走る / ねむくなる"><button class="adminSave">クイズを保存</button></div></section>
+      <section class="adminPage" id="stampPage"><h1>スタンプ設定</h1><div class="adminCard"><label>何日続けたらごほうび？</label><input type="number" value="7"><label>ごほうびメッセージ</label><input value="すごい！7日つづいたね！"><button class="adminSave">スタンプ設定を保存</button></div></section>
+      <section class="adminPage" id="contentPage"><h1>動画・コラム管理</h1><div class="adminCard"><label>動画タイトル</label><input value="よくかむ"><label>コラム本文</label><textarea>よくかむと、食べものがおなかにやさしくなります。</textarea><button class="adminSave">内容を保存</button></div></section>
+      <section class="adminPage" id="noticePage"><h1>お知らせ配信</h1><div class="adminCard"><label>保護者へのお知らせ</label><textarea>今週は「ひとくち30回」を目標に取り組みます。</textarea><button class="adminSave">お知らせを配信</button></div></section>
+    </main>
+  </div>
+  <button class="logout hidden" id="logoutBtn">ログアウト</button>
+  <script src="script.js"></script>
+</body>
+</html>
